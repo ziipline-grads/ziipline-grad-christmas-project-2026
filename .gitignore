@@ -1,0 +1,16 @@
+# This file is intended to stop unwanted files ending up in the repository, this is mostly configs
+
+# Salesforce cache
+.sf/
+.sfdx/
+.localdevserver/
+deploy-options.json
+
+# Local environment variables
+.env
+
+# VS Code Settings
+.vscode/
+
+# .forceignore 
+.forceignore
