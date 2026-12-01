@@ -38,4 +38,10 @@ Then in the cli I will run the command
 
 `sf project retrieve start --metadata CustomObject:NewObject__c --target-org gradSWDev` (keep in mind your org alias maybe different)
 
-this will create the object locally and in my branch, I add then commit the changes and publish (or push if already published)
+This will create the object locally and in my branch, I add then commit the changes and publish (or push if already published)
+
+Then in github I will have to create a Pull request from my branch into main
+
+This will run some checks and clearly lay out what im changing / adding then I can walk through it with my peers; Once we are happy with it we can merge the pull request
+
+Assuming everything has gone smoothly the changes will make it into production
