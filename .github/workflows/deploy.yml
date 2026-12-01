@@ -1,0 +1,23 @@
+name: Deploy to Prod
+on:
+  push:
+    branches: [main]
+    paths: ['force-app/**']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --global @salesforce/cli
+      - name: Log in to Prod
+        env:
+          SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL_PROD }}
+        run: |
+          echo "$SFDX_AUTH_URL" > auth.txt
+          sf org login sfdx-url --sfdx-url-file auth.txt --alias prod
+          rm auth.txt
+      - name: Deploy
+        run: sf project deploy start --source-dir force-app --target-org prod
