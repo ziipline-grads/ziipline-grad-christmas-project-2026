@@ -23,3 +23,19 @@ As mentioned development occurs in development, branches should be created off m
 Since both orgs are scratch dev orgs they contain all the standard Salesforce metadata and this org will only hold custom metadata or edits to existing objects
 
 Therefore it is important for the user to ensure PRs/branches are complete with the implementation
+
+
+### Walkthrough
+
+In this I will create a new object to walk users through how a development cycle would look / work
+
+In development create a new object 
+Setup > Object Manager > New
+
+For this example I will call it NewObject, this will give me its API Name: NewObject__c
+
+Then in the cli I will run the command
+
+`sf project retrieve start --metadata CustomObject:NewObject__c --target-org gradSWDev` (keep in mind your org alias maybe different)
+
+this will create the object locally and in my branch, I add then commit the changes and publish (or push if already published)
