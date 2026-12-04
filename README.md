@@ -45,3 +45,13 @@ Then in github I will have to create a Pull request from my branch into main
 This will run some checks and clearly lay out what im changing / adding then I can walk through it with my peers; Once we are happy with it we can merge the pull request
 
 Assuming everything has gone smoothly the changes will make it into production
+
+### Conventions
+
+Individual bits of work need their own branch, this branch is pulled of main. No one works directly on main and each person should develop on their own times
+
+Branches are created based of work items - e.g a workitem in jira with the name XP-90 will be called:
+
+`feature/XP90-{relevant name}`
+
+This is to ensure work is tracked and relevant to what is being developed 
