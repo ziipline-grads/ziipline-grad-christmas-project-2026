@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Naughty_or_Nice__c</fullName>
-    <description>Labels a child as either Naughty or Nice.</description>
+    <description>Labels a child as either Naughty or Nice. Defaults to Nice: children not on the list are Nice.</description>
     <label>Naughty or Nice</label>
     <required>true</required>
     <trackFeedHistory>false</trackFeedHistory>
@@ -17,7 +17,7 @@
             </value>
             <value>
                 <fullName>Nice</fullName>
-                <default>false</default>
+                <default>true</default>
                 <label>Nice</label>
             </value>
         </valueSetDefinition>
