@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Elf_Grade__c</fullName>
+    <description>If a present of a particular complexity level, this offers guidance on the grade of elf the present should be assigned to for production</description>
+    <externalId>false</externalId>
+    <formula>IF( ISPICKVAL(Complexity__c, &quot;D1&quot;), &quot;Junior&quot;,
+ IF( ISPICKVAL(Complexity__c, &quot;D2&quot;), &quot;Regular&quot;,
+ IF( ISPICKVAL(Complexity__c, &quot;D3&quot;), &quot;Senior&quot;, &quot;&quot;)))</formula>
+    <label>Required Elf Grade</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>
