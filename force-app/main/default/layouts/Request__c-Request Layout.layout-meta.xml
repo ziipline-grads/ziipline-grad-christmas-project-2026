@@ -19,7 +19,7 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Required</behavior>
-                <field>Gift_as_Written__c</field>
+                <field>Gift_As_Written__c</field>
             </layoutItems>
             <layoutItems>
                 <behavior>Edit</behavior>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Gift_as_Written__c</fullName>
+    <fullName>Gift_As_Written__c</fullName>
     <externalId>false</externalId>
-    <label>Gift as Written</label>
+    <label>Gift As Written</label>
     <length>255</length>
     <required>true</required>
     <trackHistory>false</trackHistory>
