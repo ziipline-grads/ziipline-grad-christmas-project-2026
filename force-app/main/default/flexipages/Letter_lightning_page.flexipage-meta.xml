@@ -359,10 +359,6 @@
                 <identifier>RecordSensitive_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-e0a2c476-065f-464a-a0a0-66c26f50d239</name>
-        <type>Facet</type>
-    </flexiPageRegions>
-    <flexiPageRegions>
         <itemInstances>
             <fieldInstance>
                 <fieldInstanceProperties>
@@ -393,7 +389,7 @@
                 <identifier>RecordDate_Received_cField</identifier>
             </fieldInstance>
         </itemInstances>
-        <name>Facet-e44fc981-3d24-401a-b895-65f5c41c3de6</name>
+        <name>Facet-e0a2c476-065f-464a-a0a0-66c26f50d239</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -405,16 +401,6 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:column</componentName>
                 <identifier>flexipage_column6</identifier>
-            </componentInstance>
-        </itemInstances>
-        <itemInstances>
-            <componentInstance>
-                <componentInstanceProperties>
-                    <name>body</name>
-                    <value>Facet-e44fc981-3d24-401a-b895-65f5c41c3de6</value>
-                </componentInstanceProperties>
-                <componentName>flexipage:column</componentName>
-                <identifier>flexipage_column7</identifier>
             </componentInstance>
         </itemInstances>
         <name>Facet-fb059dfe-2a1c-4373-95e2-3f39efeb6927</name>
