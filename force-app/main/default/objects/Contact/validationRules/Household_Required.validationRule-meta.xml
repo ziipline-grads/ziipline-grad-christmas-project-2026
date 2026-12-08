@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Household_Required</fullName>
-    <active>true</active>
-    <description>Every Child must be linked to a Household (AccountId).</description>
-    <errorConditionFormula>ISBLANK(AccountId)</errorConditionFormula>
-    <errorDisplayField>AccountId</errorDisplayField>
-    <errorMessage>Please link the Child to a Household.</errorMessage>
-</ValidationRule>
