@@ -12,7 +12,7 @@
             <sorted>false</sorted>
             <value>
                 <fullName>Not Opened</fullName>
-                <default>false</default>
+                <default>true</default>
                 <label>Not Opened</label>
             </value>
             <value>
