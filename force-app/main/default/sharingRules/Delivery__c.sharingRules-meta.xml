@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Non_sensitive_deliveries</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Shares every delivery that isn&apos;t sensitive with all internal users (read only). Sensitive deliveries stay visible only to their owner, Santa and Mrs Claus.</description>
+        <label>Non-sensitive deliveries</label>
+        <sharedTo>
+            <allInternalUsers></allInternalUsers>
+        </sharedTo>
+        <criteriaItems>
+            <field>Sensitive__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>
