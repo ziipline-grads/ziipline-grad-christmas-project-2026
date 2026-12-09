@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Elf_Grade_And_Team_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  Profile.Name = &quot;Elf&quot;,
+  OR(ISPICKVAL(Elf_Grade__c, &quot;&quot;), ISPICKVAL(Team__c, &quot;&quot;))
+)</errorConditionFormula>
+    <errorMessage>Elf Grade and Team are required for elves.</errorMessage>
+</ValidationRule>
