@@ -4,5 +4,13 @@
     <entityName>Letter__c</entityName>
     <fieldName>Status__c</fieldName>
     <masterLabel>Letter status</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Decide whether the letter is accepted or denied&lt;/p&gt;</info>
+        <picklistValueName>Not Opened</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Outcome__c</fieldNames>
+        <picklistValueName>Processed</picklistValueName>
+    </pathAssistantSteps>
     <recordTypeName>__MASTER__</recordTypeName>
 </PathAssistant>
