@@ -51,3 +51,10 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# other stuff
+
+resources
+flow-backups
+docs
+scripts

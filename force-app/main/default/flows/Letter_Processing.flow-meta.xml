@@ -164,6 +164,22 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Assign_Letter_As_First</name>
+        <label>Assign Letter As First</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.First_Letter_This_Year__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Child_Valid_for_Present</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Search_Values</name>
         <label>Assign Search Values</label>
         <locationX>0</locationX>
@@ -226,6 +242,91 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Update_Letter_Status</name>
+        <label>Update Letter Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Processed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Outcome__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Denied - Duplicate letter</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>update_letter4</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Letter_Status3</name>
+        <label>Update Letter Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Processed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Outcome__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Denied - Too old</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>update_letter5</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Letter_Status6</name>
+        <label>Update Letter Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Processed</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Outcome__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Coal</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>update_letter6</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Letter_to_in_process</name>
+        <label>Update Letter to in process</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Opened</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>update_letter3</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Update_Search_After_child_Not_Found</name>
         <label>Update Search After child Not Found</label>
         <locationX>0</locationX>
@@ -261,6 +362,14 @@
         <dataType>String</dataType>
         <value>
             <stringValue>Accept</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Change_House</name>
+        <choiceText>Change House</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Change House</stringValue>
         </value>
     </choices>
     <choices>
@@ -324,6 +433,22 @@
                 <targetReference>Assign_Child</targetReference>
             </connector>
             <label>Accept Found Child</label>
+        </rules>
+        <rules>
+            <name>Change_House2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Copy_1_of_Choice3</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Change_House</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Find_Household_2</targetReference>
+            </connector>
+            <label>Change House</label>
         </rules>
     </decisions>
     <decisions>
@@ -506,6 +631,46 @@
         </rules>
     </decisions>
     <decisions>
+        <name>Is_Child_Valid_for_Present</name>
+        <label>Is Child Valid for Present</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>update_letter7</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Child Can Receive Present</defaultConnectorLabel>
+        <rules>
+            <name>Child_Is_Too_Old</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Letter.Child__r.Age__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>13.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Letter_Status3</targetReference>
+            </connector>
+            <label>Child Is Too Old</label>
+        </rules>
+        <rules>
+            <name>Child_Is_Naughty</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Letter.Child__r.Naughty_or_Nice__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Naughty</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Coal_Record_Type</targetReference>
+            </connector>
+            <label>Child Is Naughty</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Is_Letter_Valid</name>
         <label>Is Letter Valid</label>
         <locationX>0</locationX>
@@ -532,7 +697,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>END_ELEMENT_9</targetReference>
+                <targetReference>Update_Letter_to_in_process</targetReference>
             </connector>
             <label>Data Filled</label>
         </rules>
@@ -672,16 +837,111 @@
             <label>Child Missing</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Letter_State</name>
+        <label>Letter State</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Letter_Valid</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Open For Processing</defaultConnectorLabel>
+        <rules>
+            <name>Letter_In_Review</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Letter.Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Letter_In_Review_Screen</targetReference>
+            </connector>
+            <label>In Review</label>
+        </rules>
+        <rules>
+            <name>Letter_Processed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Letter.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Processed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Letter_Processed_Screen</targetReference>
+            </connector>
+            <label>Processed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validate_Duplicate_Letter</name>
+        <label>Validate Duplicate Letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Letter_As_First</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Duplicate_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Check_Letter_Duplicates</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Letter_Status</targetReference>
+            </connector>
+            <label>Duplicate Found</label>
+        </rules>
+    </decisions>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <ends>
         <name>END_ELEMENT_9</name>
         <locationX>0</locationX>
         <locationY>0</locationY>
     </ends>
+    <ends>
+        <name>END_Letter_In_Review</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_Letter_Processed</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
+    <formulas>
+        <name>fYearEnd</name>
+        <dataType>Date</dataType>
+        <expression>DATE(YEAR({!Get_Letter.Date_Received__c}), 12, 31)</expression>
+    </formulas>
+    <formulas>
+        <name>fYearStart</name>
+        <dataType>Date</dataType>
+        <expression>DATE(YEAR({!Get_Letter.Date_Received__c}), 1, 1)</expression>
+    </formulas>
     <formulas>
         <name>Placeholdername</name>
         <dataType>String</dataType>
         <expression>&quot;PLACEHOLDER - [&quot; &amp; {!SearchPostcode} &amp; &quot;]&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>PresentPlaceholderName</name>
+        <dataType>String</dataType>
+        <expression>&quot;&quot; &amp; {!Get_Letter.Name} &amp; &quot; Coal &quot;</expression>
     </formulas>
     <interviewLabel>Letter Processing {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Letter Processing</label>
@@ -740,6 +1000,53 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordCreates>
+        <name>Create_Coal_Present</name>
+        <label>Create Coal Present</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Letter_Status6</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Child__c</field>
+            <value>
+                <elementReference>Get_Letter.Child__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Household__c</field>
+            <value>
+                <elementReference>Get_Letter.Household__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Is_Coal__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Letter__c</field>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>PresentPlaceholderName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Coal_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Present__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Household2</name>
         <label>Create Household</label>
         <locationX>0</locationX>
@@ -781,6 +1088,62 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>
     <recordLookups>
+        <name>Check_Letter_Duplicates</name>
+        <label>Check Letter Duplicates</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_Duplicate_Letter</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Child__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Child__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Household__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Household__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Date_Received__c</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>fYearStart</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Date_Received__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>fYearEnd</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>First_Letter_This_Year__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Letter__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>get_child</name>
         <label>get child</label>
         <locationX>0</locationX>
@@ -799,6 +1162,35 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Coal_Record_Type</name>
+        <label>Get Coal Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Coal_Present</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Present__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Approved_Present</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -829,7 +1221,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Is_Letter_Valid</targetReference>
+            <targetReference>Letter_State</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -850,9 +1242,23 @@
         <locationY>0</locationY>
         <connector>
             <isGoTo>true</isGoTo>
-            <targetReference>Is_Letter_Valid</targetReference>
+            <targetReference>Get_Letter</targetReference>
         </connector>
-        <inputReference>Get_Letter</inputReference>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Household__c</field>
+            <value>
+                <elementReference>Get_Letter.Household__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
     </recordUpdates>
     <recordUpdates>
         <name>Update_Letter2</name>
@@ -861,10 +1267,312 @@
         <locationY>0</locationY>
         <connector>
             <isGoTo>true</isGoTo>
-            <targetReference>Is_Letter_Valid</targetReference>
+            <targetReference>Get_Letter</targetReference>
         </connector>
-        <inputReference>Get_Letter</inputReference>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Child__c</field>
+            <value>
+                <elementReference>Get_Letter.Child__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
     </recordUpdates>
+    <recordUpdates>
+        <name>update_letter3</name>
+        <label>update letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Begin_Letter_Processing_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <elementReference>Get_Letter.Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_letter4</name>
+        <label>update letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Duplicate_Letter_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Outcome__c</field>
+            <value>
+                <elementReference>Get_Letter.Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <elementReference>Get_Letter.Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_letter5</name>
+        <label>update letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Child_Too_Old_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Outcome__c</field>
+            <value>
+                <elementReference>Get_Letter.Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <elementReference>Get_Letter.Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_letter6</name>
+        <label>update letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Child_Is_Naughty_Screen</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Outcome__c</field>
+            <value>
+                <elementReference>Get_Letter.Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <elementReference>Get_Letter.Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>update_letter7</name>
+        <label>update letter</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Choose_Gifts</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>First_Letter_This_Year__c</field>
+            <value>
+                <elementReference>Get_Letter.First_Letter_This_Year__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <screens>
+        <name>Begin_Letter_Processing_Screen</name>
+        <label>Begin Letter Processing Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Check_Letter_Duplicates</targetReference>
+        </connector>
+        <fields>
+            <name>Begin_Letter_Processing_Title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 24px;&quot;&gt;Merry Christmas!&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;Begin Letter Processing&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>refresh_ui</name>
+            <extensionName>c:refreshRecord</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Letter.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Begin</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Child_Is_Naughty_Screen</name>
+        <label>Child Is Naughty Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_9</targetReference>
+        </connector>
+        <fields>
+            <name>child_is_naughty_title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 22px; color: rgb(0, 0, 0);&quot;&gt;Child is naughty&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 18px; color: rgb(0, 0, 0);&quot;&gt;The child will receive coal this christmas&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>refresh_ui3</name>
+            <extensionName>c:refreshRecord</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Letter.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Restart</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Child_Too_Old_Screen</name>
+        <label>Child Too Old Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_9</targetReference>
+        </connector>
+        <fields>
+            <name>Child_Too_Old_Title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 24px; color: rgb(0, 0, 0);&quot;&gt;Child is too old and will not receive a present&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>update_ui4</name>
+            <extensionName>c:refreshRecord</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Letter.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Restart</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <screens>
         <name>Complete_Letter_Data</name>
         <label>Complete Letter Data</label>
@@ -872,7 +1580,7 @@
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Assign_Search_Values</targetReference>
         </connector>
@@ -1011,13 +1719,63 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>Duplicate_Letter_Screen</name>
+        <label>Duplicate Letter Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <fields>
+            <name>Duplicate_Letter_Title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 18px; color: rgb(0, 0, 0);&quot;&gt;Child has already sent a letter this year:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;a href=&quot;https://orgfarm-3dcaa122d3-dev-ed.develop.lightning.force.com/lightning/r/Letter__c/{!Check_Letter_Duplicates.Id}/view&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 18px;&quot;&gt;{!Check_Letter_Duplicates.Name}&lt;/a&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>refresh_ui2</name>
+            <extensionName>c:refreshRecord</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Get_Letter.Id</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Restart</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Exact_Child_Found_Screen</name>
         <label>Exact Child Found Screen</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Child_found_or_search</targetReference>
         </connector>
@@ -1095,6 +1853,7 @@
             <name>Copy_1_of_Choice3</name>
             <choiceReferences>Accept</choiceReferences>
             <choiceReferences>Search_Again</choiceReferences>
+            <choiceReferences>Change_House</choiceReferences>
             <dataType>String</dataType>
             <fieldText>Choice</fieldText>
             <fieldType>RadioButtons</fieldType>
@@ -1119,7 +1878,7 @@
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Household_Found_or_Search</targetReference>
         </connector>
@@ -1225,7 +1984,7 @@
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Household_Create_or_Search</targetReference>
         </connector>
@@ -1325,13 +2084,67 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
+        <name>Letter_In_Review_Screen</name>
+        <label>Letter In Review Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_Letter_In_Review</targetReference>
+        </connector>
+        <fields>
+            <name>Letter_In_Review_Title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 24px;&quot;&gt;With Santa for review&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;This letter is waiting for Santa&apos;s gift decision. Check back once he has decided.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Letter_Processed_Screen</name>
+        <label>Letter Processed Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_Letter_Processed</targetReference>
+        </connector>
+        <fields>
+            <name>Letter_Processed_Title</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(0, 0, 0); font-size: 24px;&quot;&gt;Letter processed&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;This letter has been fully processed and can no longer be changed.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
         <name>Naughty_or_Nice_Screen</name>
         <label>Naughty or Nice Screen</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Create_Child_Record</targetReference>
         </connector>
@@ -1376,7 +2189,7 @@
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
+        <allowPause>false</allowPause>
         <connector>
             <targetReference>Update_Search_After_child_Not_Found</targetReference>
         </connector>
@@ -1478,7 +2291,23 @@
             <targetReference>Get_Letter</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
+    <subflows>
+        <name>Choose_Gifts</name>
+        <label>Choose Gifts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_9</targetReference>
+        </connector>
+        <flowName>Letter_Choose_Gifts</flowName>
+        <inputAssignments>
+            <name>recordId</name>
+            <value>
+                <elementReference>InLetterID</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
     <subflows>
         <name>Find_Child</name>
         <label>Find Child</label>

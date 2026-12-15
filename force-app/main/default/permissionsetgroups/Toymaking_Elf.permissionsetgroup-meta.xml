@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Toymakers excluding leads. Claus &amp; Co Basics + Toymaking Work. Grade is handled by queues.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Toymaking Elf</label>
+    <permissionSets>Claus_Co_Basics</permissionSets>
+    <permissionSets>Restricted_Reassign</permissionSets>
+    <permissionSets>Toymaking_Work</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

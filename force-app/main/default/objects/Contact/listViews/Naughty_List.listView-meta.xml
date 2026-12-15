@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Naughty_List</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Naughty_or_Nice__c</field>
+        <operation>equals</operation>
+        <value>Naughty</value>
+    </filters>
+    <label>Naughty List</label>
+</ListView>

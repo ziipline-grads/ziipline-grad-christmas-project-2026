@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>true</customObject>
+    <description>one record per drop at a household, showing whether it passed, failed or was lost. Owned by Sprocket.</description>
+    <motif>Custom31: Car</motif>
+</CustomTab>

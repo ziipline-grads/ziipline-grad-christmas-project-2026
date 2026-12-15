@@ -4,6 +4,7 @@
     <columns>NAME</columns>
     <columns>Complexity__c</columns>
     <columns>Required_Elf_Grade__c</columns>
+    <columns>LAST_UPDATE</columns>
     <filterScope>Everything</filterScope>
-    <label>All</label>
+    <label>All Catalogue Items</label>
 </ListView>
