@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<LightningExperienceTheme xmlns="http://soap.sforce.com/2006/04/metadata">
-    <defaultBrandingSet>LEXTHEMINGChristmas</defaultBrandingSet>
-    <designSystemVersion>SLDS_v2</designSystemVersion>
-    <isDarkModeEnabled>false</isDarkModeEnabled>
-    <masterLabel>Christmas</masterLabel>
-    <shouldOverrideLoadingImage>false</shouldOverrideLoadingImage>
-</LightningExperienceTheme>
