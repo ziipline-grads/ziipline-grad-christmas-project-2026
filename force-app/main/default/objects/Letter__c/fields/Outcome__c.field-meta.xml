@@ -21,6 +21,11 @@
                 <default>false</default>
                 <label>Denied</label>
             </value>
+            <value>
+                <fullName>Coal</fullName>
+                <default>false</default>
+                <label>Coal</label>
+            </value>
         </valueSetDefinition>
         <valueSettings>
             <controllingFieldValue>Processed</controllingFieldValue>
