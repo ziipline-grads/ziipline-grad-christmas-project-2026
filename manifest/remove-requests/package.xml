@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Present__c-Present Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
+        <members>Dispatch_Work</members>
+        <members>Letters_Work</members>
+        <members>Toymaking_Work</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Elf</members>
+        <members>Standard Platform User Admin</members>
+        <name>Profile</name>
+    </types>
+    <version>68.0</version>
+</Package>

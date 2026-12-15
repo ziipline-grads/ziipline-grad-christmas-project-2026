@@ -808,11 +808,6 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Present__c.Request__c</field>
-        <readable>false</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
         <field>Present__c.Required_Elf_Grade__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -825,16 +820,6 @@
         <editable>true</editable>
         <field>Present__c.Status__c</field>
         <readable>true</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
-        <field>Request__c.Catalogue_Item__c</field>
-        <readable>false</readable>
-    </fieldPermissions>
-    <fieldPermissions>
-        <editable>false</editable>
-        <field>Request__c.Child_List_Status__c</field>
-        <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
@@ -881,9 +866,6 @@
     <layoutAssignments>
         <layout>Present__c-Present Layout</layout>
         <recordType>Present__c.Requested_Present</recordType>
-    </layoutAssignments>
-    <layoutAssignments>
-        <layout>Request__c-Request Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
         <layout>User-User Layout</layout>
@@ -942,10 +924,6 @@
     <tabVisibilities>
         <tab>Present__c</tab>
         <visibility>DefaultOn</visibility>
-    </tabVisibilities>
-    <tabVisibilities>
-        <tab>Request__c</tab>
-        <visibility>DefaultOff</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>standard-Account</tab>
