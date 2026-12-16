@@ -4,7 +4,7 @@
     <description>Expected due date for delivery of the present</description>
     <label>Due Date</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Date</type>
 </CustomField>

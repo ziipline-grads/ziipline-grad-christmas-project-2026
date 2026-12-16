@@ -4,7 +4,7 @@
     <defaultValue>false</defaultValue>
     <description>Checkbox defining whether the present is a substitute for a previously rejected high complexity present</description>
     <label>Basic Gift Substitute</label>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>

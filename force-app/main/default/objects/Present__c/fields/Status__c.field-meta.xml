@@ -42,16 +42,14 @@
                 <label>Delivered</label>
             </value>
             <value>
-                <fullName>Not Selected</fullName>
+                <fullName>Delivery Failure</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Not Selected</label>
+                <label>Delivery Failure</label>
             </value>
             <value>
-                <fullName>Requested</fullName>
+                <fullName>Destroyed</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Requested</label>
+                <label>Destroyed</label>
             </value>
         </valueSetDefinition>
     </valueSet>

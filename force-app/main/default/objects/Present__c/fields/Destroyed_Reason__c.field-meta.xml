@@ -4,7 +4,7 @@
     <description>Picklist defining the possible reasons as to why a present may have been destroyed during delivery</description>
     <label>Destroyed Reason</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
