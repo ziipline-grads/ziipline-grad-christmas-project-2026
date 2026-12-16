@@ -29,20 +29,27 @@
             <value>
                 <fullName>Failed</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
                 <label>Failed</label>
             </value>
             <value>
-                <fullName>Lost</fullName>
+                <fullName>Incorrect Data</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Lost</label>
+                <label>Incorrect Data</label>
             </value>
             <value>
-                <fullName>Passed</fullName>
+                <fullName>Rescheduled</fullName>
                 <default>false</default>
-                <isActive>false</isActive>
-                <label>Passed</label>
+                <label>Rescheduled</label>
+            </value>
+            <value>
+                <fullName>Sleigh Issue</fullName>
+                <default>false</default>
+                <label>Sleigh Issue</label>
+            </value>
+            <value>
+                <fullName>Weather Conditions</fullName>
+                <default>false</default>
+                <label>Weather Conditions</label>
             </value>
         </valueSetDefinition>
     </valueSet>

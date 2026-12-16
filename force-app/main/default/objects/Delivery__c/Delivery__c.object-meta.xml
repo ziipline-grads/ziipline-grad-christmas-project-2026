@@ -167,6 +167,7 @@
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Deliveries</pluralLabel>
+    <recordTypeTrackHistory>false</recordTypeTrackHistory>
     <searchLayouts>
         <excludedStandardButtons>OpenListInQuip</excludedStandardButtons>
         <excludedStandardButtons>NewFromDocument</excludedStandardButtons>
