@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Fails a Scheduled or In Progress delivery with a reason and marks its presents as Delivery Failure.</description>
+    <flowDefinition>Delivery_Mark_Failed</flowDefinition>
+    <label>Mark Failed</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

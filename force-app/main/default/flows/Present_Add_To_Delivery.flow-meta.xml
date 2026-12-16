@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Use_Existing_Delivery</name>
         <label>Use Existing Delivery</label>
@@ -23,7 +24,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Create_Delivery</targetReference>
+            <targetReference>Get_Successful_Record_Type</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Delivery</defaultConnectorLabel>
         <rules>
@@ -74,11 +75,11 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>When a present moves to Ready (coal included) it joins its household&apos;s Scheduled delivery, or a new delivery is made for Christmas Eve at 18:00 UK time this year. A sensitive present makes the delivery sensitive.</description>
+    <description>When a present moves to Ready (coal included) it joins its household&apos;s Scheduled delivery, or a new Successful Delivery record is made for Christmas Eve at 18:00 UK time this year. A sensitive present makes the delivery sensitive.</description>
     <environments>Default</environments>
     <formulas>
-        <name>fxChristmasEve</name>
         <description>24 December this year at 18:00 GMT, which is 18:00 UK time in December.</description>
+        <name>fxChristmasEve</name>
         <dataType>DateTime</dataType>
         <expression>DATETIMEVALUE(TEXT(YEAR({!$Flow.CurrentDate})) &amp; &quot;-12-24 18:00:00&quot;)</expression>
     </formulas>
@@ -125,6 +126,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>Get_Successful_Record_Type.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Sensitive__c</field>
             <value>
                 <elementReference>$Record.Sensitive__c</elementReference>
@@ -137,8 +144,36 @@
             </value>
         </inputAssignments>
         <object>Delivery__c</object>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
     </recordCreates>
+    <recordLookups>
+        <name>Get_Successful_Record_Type</name>
+        <label>Get Successful Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Delivery</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Delivery__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Successful_Delivery</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Get_Household_Delivery</name>
         <label>Get Household Delivery</label>
