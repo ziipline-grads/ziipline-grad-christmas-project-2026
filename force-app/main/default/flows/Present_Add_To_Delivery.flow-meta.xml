@@ -74,7 +74,7 @@
             <label>Yes</label>
         </rules>
     </decisions>
-    <description>When a present is approved (coal included) it joins its household&apos;s Scheduled delivery, or a new delivery is made for Christmas Eve at 18:00 UK time this year. A sensitive present makes the delivery sensitive.</description>
+    <description>When a present moves to Ready (coal included) it joins its household&apos;s Scheduled delivery, or a new delivery is made for Christmas Eve at 18:00 UK time this year. A sensitive present makes the delivery sensitive.</description>
     <environments>Default</environments>
     <formulas>
         <name>fxChristmasEve</name>
@@ -226,7 +226,7 @@
             <field>Status__c</field>
             <operator>EqualTo</operator>
             <value>
-                <stringValue>Approved</stringValue>
+                <stringValue>Ready</stringValue>
             </value>
         </filters>
         <filters>
