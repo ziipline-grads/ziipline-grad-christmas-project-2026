@@ -120,10 +120,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>EnterDOB</assignToReference>
+            <assignToReference>EnterAge</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Child_Date_of_Birth</elementReference>
+                <elementReference>Child_Age_Entered</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -232,10 +232,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>EnterDOB</assignToReference>
+            <assignToReference>EnterAge</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Get_Child.Birthdate</elementReference>
+                <elementReference>Get_Child.Age__c</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -262,10 +262,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>Get_Child.Birthdate</assignToReference>
+            <assignToReference>Get_Child.Age__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>EnterDOB</elementReference>
+                <elementReference>EnterAge</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -373,7 +373,7 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>EnterDOB</leftValueReference>
+                <leftValueReference>EnterAge</leftValueReference>
                 <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
@@ -735,15 +735,16 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Child_Date_of_Birth</name>
-            <dataType>Date</dataType>
+            <name>Child_Age_Entered</name>
+            <dataType>Number</dataType>
             <defaultValue>
-                <elementReference>EnterDOB</elementReference>
+                <elementReference>EnterAge</elementReference>
             </defaultValue>
-            <fieldText>Child Date of Birth</fieldText>
+            <fieldText>Child&apos;s age</fieldText>
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <scale>0</scale>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1203,11 +1204,12 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </subflows>
     <variables>
-        <name>EnterDOB</name>
-        <dataType>Date</dataType>
+        <name>EnterAge</name>
+        <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <scale>0</scale>
     </variables>
     <variables>
         <name>EnterFirstName</name>

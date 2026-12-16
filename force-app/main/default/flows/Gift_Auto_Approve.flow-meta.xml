@@ -69,6 +69,12 @@
             </value>
         </filters>
         <inputAssignments>
+            <field>Acknowledged__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Approval_Route__c</field>
             <value>
                 <stringValue>Automatic</stringValue>

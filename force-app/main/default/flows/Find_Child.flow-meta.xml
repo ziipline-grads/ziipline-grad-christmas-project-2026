@@ -95,8 +95,8 @@
             <name>Input_Missing</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
-                <leftValueReference>InDOB</leftValueReference>
-                <operator>IsBlank</operator>
+                <leftValueReference>InAge</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
                 </rightValue>
@@ -173,10 +173,10 @@
             </value>
         </filters>
         <filters>
-            <field>Birthdate</field>
+            <field>Age__c</field>
             <operator>EqualTo</operator>
             <value>
-                <elementReference>InDOB</elementReference>
+                <elementReference>InAge</elementReference>
             </value>
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -192,11 +192,12 @@
     </start>
     <status>Active</status>
     <variables>
-        <name>InDOB</name>
-        <dataType>Date</dataType>
+        <name>InAge</name>
+        <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>false</isOutput>
+        <scale>0</scale>
     </variables>
     <variables>
         <name>InFirstName</name>

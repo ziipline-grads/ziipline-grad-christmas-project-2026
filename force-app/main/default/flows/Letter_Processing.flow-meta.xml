@@ -46,6 +46,36 @@
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
+        <name>Set_First_Open_Values</name>
+        <label>Set First Open Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Opened</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Letter.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Letter.Acknowledged_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Letter_Opened</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Assign_Child</name>
         <label>Assign Child</label>
         <locationX>0</locationX>
@@ -199,10 +229,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SearchDOB</assignToReference>
+            <assignToReference>SearchAge</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Child_Date_of_Birth2</elementReference>
+                <elementReference>Child_Age2</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -230,10 +260,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SearchDOB</assignToReference>
+            <assignToReference>SearchAge</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Copy_1_of_Child_Date_of_Birth</elementReference>
+                <elementReference>Copy_1_of_Child_Age</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -311,22 +341,6 @@
         </connector>
     </assignments>
     <assignments>
-        <name>Update_Letter_to_in_process</name>
-        <label>Update Letter to in process</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>Get_Letter.Status__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>Opened</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>update_letter3</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>Update_Search_After_child_Not_Found</name>
         <label>Update Search After child Not Found</label>
         <locationX>0</locationX>
@@ -346,10 +360,10 @@
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>SearchDOB</assignToReference>
+            <assignToReference>SearchAge</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Child_Date_of_Birth</elementReference>
+                <elementReference>Child_Age_Entered</elementReference>
             </value>
         </assignmentItems>
         <connector>
@@ -410,6 +424,31 @@
             <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
+    <decisions>
+        <name>First_Open</name>
+        <label>First Open?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Is_Letter_Valid</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Already Opened</defaultConnectorLabel>
+        <rules>
+            <name>Is_First_Open</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Letter.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Opened</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_First_Open_Values</targetReference>
+            </connector>
+            <label>First Open</label>
+        </rules>
+    </decisions>
     <decisions>
         <name>Child_found_or_search</name>
         <label>Child found or search</label>
@@ -697,7 +736,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Update_Letter_to_in_process</targetReference>
+                <targetReference>Begin_Letter_Processing_Screen</targetReference>
             </connector>
             <label>Data Filled</label>
         </rules>
@@ -719,8 +758,8 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>SearchDOB</leftValueReference>
-                <operator>IsBlank</operator>
+                <leftValueReference>SearchAge</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
@@ -783,8 +822,8 @@
                 </rightValue>
             </conditions>
             <conditions>
-                <leftValueReference>SearchDOB</leftValueReference>
-                <operator>IsBlank</operator>
+                <leftValueReference>SearchAge</leftValueReference>
+                <operator>IsNull</operator>
                 <rightValue>
                     <booleanValue>false</booleanValue>
                 </rightValue>
@@ -843,7 +882,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Is_Letter_Valid</targetReference>
+            <targetReference>First_Open</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Open For Processing</defaultConnectorLabel>
         <rules>
@@ -924,6 +963,17 @@
     </ends>
     <environments>Default</environments>
     <formulas>
+        <name>fxFoundBirthYear</name>
+        <dataType>String</dataType>
+        <expression>TEXT(YEAR({!get_child.Birthdate}))</expression>
+    </formulas>
+    <formulas>
+        <name>fxSearchBirthYear</name>
+        <description>Birth year shown to the elf for the age they entered. The child is stored as born on 1 January of this year.</description>
+        <dataType>String</dataType>
+        <expression>TEXT(YEAR({!$Flow.CurrentDate}) - {!SearchAge})</expression>
+    </formulas>
+    <formulas>
         <name>fYearEnd</name>
         <dataType>Date</dataType>
         <expression>DATE(YEAR({!Get_Letter.Date_Received__c}), 12, 31)</expression>
@@ -979,9 +1029,15 @@
             </value>
         </inputAssignments>
         <inputAssignments>
-            <field>Birthdate</field>
+            <field>Age__c</field>
             <value>
-                <elementReference>SearchDOB</elementReference>
+                <elementReference>SearchAge</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Naughty_or_Nice__c</field>
+            <value>
+                <elementReference>Nuaghty_or_Nice</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -1236,6 +1292,42 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>
+        <name>Update_Letter_Opened</name>
+        <label>Update Letter Opened</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Letter_Valid</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Letter.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Acknowledged_Date__c</field>
+            <value>
+                <elementReference>Get_Letter.Acknowledged_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>Get_Letter.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <elementReference>Get_Letter.Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Letter__c</object>
+    </recordUpdates>
+    <recordUpdates>
         <name>update_letter</name>
         <label>update letter</label>
         <locationX>0</locationX>
@@ -1281,30 +1373,6 @@
             <field>Child__c</field>
             <value>
                 <elementReference>Get_Letter.Child__c</elementReference>
-            </value>
-        </inputAssignments>
-        <object>Letter__c</object>
-    </recordUpdates>
-    <recordUpdates>
-        <name>update_letter3</name>
-        <label>update letter</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <connector>
-            <targetReference>Begin_Letter_Processing_Screen</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Get_Letter.Id</elementReference>
-            </value>
-        </filters>
-        <inputAssignments>
-            <field>Status__c</field>
-            <value>
-                <elementReference>Get_Letter.Status__c</elementReference>
             </value>
         </inputAssignments>
         <object>Letter__c</object>
@@ -1423,6 +1491,7 @@
         </inputAssignments>
         <object>Letter__c</object>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>Begin_Letter_Processing_Screen</name>
         <label>Begin Letter Processing Screen</label>
@@ -1636,15 +1705,16 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Child_Date_of_Birth2</name>
-            <dataType>Date</dataType>
+            <name>Child_Age2</name>
+            <dataType>Number</dataType>
             <defaultValue>
-                <elementReference>SearchDOB</elementReference>
+                <elementReference>SearchAge</elementReference>
             </defaultValue>
-            <fieldText>Child Date of Birth</fieldText>
+            <fieldText>Child&apos;s age</fieldText>
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <scale>0</scale>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -1781,7 +1851,7 @@
         </connector>
         <fields>
             <name>Copy_1_of_exact_child_title</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;Child found&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!get_child.FirstName}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!get_child.LastName}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!get_child.Birthdate}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;At this house&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingCountry}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;Child found&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!get_child.FirstName}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!get_child.LastName}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Age {!get_child.Age__c}, born in {!fxFoundBirthYear}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); font-size: 18px;&quot;&gt;At this house&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.Name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingCountry}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);&quot;&gt;{!Get_Household.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>
@@ -1831,15 +1901,16 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Copy_1_of_Child_Date_of_Birth</name>
-            <dataType>Date</dataType>
+            <name>Copy_1_of_Child_Age</name>
+            <dataType>Number</dataType>
             <defaultValue>
-                <elementReference>SearchDOB</elementReference>
+                <elementReference>SearchAge</elementReference>
             </defaultValue>
-            <fieldText>Child Date of Birth</fieldText>
+            <fieldText>Child&apos;s age</fieldText>
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <scale>0</scale>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -2149,6 +2220,11 @@
             <targetReference>Create_Child_Record</targetReference>
         </connector>
         <fields>
+            <name>New_Child_Birth_Year</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;New child: {!SearchFirstName} {!SearchSecondName}, age {!SearchAge}, born in {!fxSearchBirthYear}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
             <name>Nuaght_Nice_title</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 20px; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;Has child been naughty or nice&lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
@@ -2245,15 +2321,16 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Child_Date_of_Birth</name>
-            <dataType>Date</dataType>
+            <name>Child_Age_Entered</name>
+            <dataType>Number</dataType>
             <defaultValue>
-                <elementReference>SearchDOB</elementReference>
+                <elementReference>SearchAge</elementReference>
             </defaultValue>
-            <fieldText>Child Date of Birth</fieldText>
+            <fieldText>Child&apos;s age</fieldText>
             <fieldType>InputField</fieldType>
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>false</isRequired>
+            <scale>0</scale>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -2318,9 +2395,9 @@
         </connector>
         <flowName>Find_Child</flowName>
         <inputAssignments>
-            <name>InDOB</name>
+            <name>InAge</name>
             <value>
-                <elementReference>SearchDOB</elementReference>
+                <elementReference>SearchAge</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -2435,13 +2512,14 @@
         </value>
     </variables>
     <variables>
-        <name>SearchDOB</name>
-        <dataType>Date</dataType>
+        <name>SearchAge</name>
+        <dataType>Number</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+        <scale>0</scale>
         <value>
-            <elementReference>Get_Letter.Child_DOB__c</elementReference>
+            <elementReference>Get_Letter.Child_Age__c</elementReference>
         </value>
     </variables>
     <variables>

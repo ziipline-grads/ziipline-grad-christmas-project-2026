@@ -593,7 +593,7 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
-        <field>Letter__c.Child_DOB__c</field>
+        <field>Letter__c.Child_Age__c</field>
         <readable>false</readable>
     </fieldPermissions>
     <fieldPermissions>

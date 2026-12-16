@@ -404,8 +404,8 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
-                <fieldItem>Record.Child_DOB__c</fieldItem>
-                <identifier>RecordChild_DOB_cField</identifier>
+                <fieldItem>Record.Child_Age__c</fieldItem>
+                <identifier>RecordChild_Age_cField</identifier>
             </fieldInstance>
         </itemInstances>
         <name>Facet-8c861edc-637e-434b-ad27-40cb14e01870</name>
@@ -690,7 +690,7 @@
                     <name>adminFilters</name>
                     <valueList>
                         <valueListItems>
-                            <value>Status__c|EQUALS|[null,null,&quot;Pending Approval&quot;,&quot;Rejected&quot;]</value>
+                            <value>Status__c|EQUALS|[&quot;Pending Approval&quot;,&quot;Rejected&quot;]</value>
                         </valueListItems>
                     </valueList>
                 </componentInstanceProperties>

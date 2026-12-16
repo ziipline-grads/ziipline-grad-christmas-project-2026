@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Set_Age_From_Birthdate</name>
+        <label>Set Age From Birthdate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Age__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxAgeFromBirthdate</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Birthdate_From_Age</name>
+        <label>Set Birthdate From Age</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Birthdate</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxBirthdateFromAge</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>What_Changed</name>
+        <label>What Changed?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Nothing To Align</defaultConnectorLabel>
+        <rules>
+            <name>Birthdate_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Birthdate</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Birthdate</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Birthdate</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Age_From_Birthdate</targetReference>
+            </connector>
+            <label>Birthdate Changed</label>
+        </rules>
+        <rules>
+            <name>Age_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Age__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Age__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Age__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>fxAgeDisagrees</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Birthdate_From_Age</targetReference>
+            </connector>
+            <label>Age Changed</label>
+        </rules>
+    </decisions>
+    <description>Keeps a child&apos;s Age and Birthdate in step. Ages are entered and imported; a new or changed Age sets Birthdate to 1 January of the birth year (this year minus the age). A new or changed Birthdate recalculates Age. An Age that already matches the Birthdate (as set by the daily age update) leaves the Birthdate alone.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxAgeDisagrees</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(ISBLANK({!$Record.Birthdate}), {!fxAgeFromBirthdate} &lt;&gt; {!$Record.Age__c})</expression>
+    </formulas>
+    <formulas>
+        <name>fxAgeFromBirthdate</name>
+        <dataType>Number</dataType>
+        <expression>YEAR({!$Flow.CurrentDate}) - YEAR({!$Record.Birthdate}) - IF(MONTH({!$Flow.CurrentDate}) * 100 + DAY({!$Flow.CurrentDate}) &lt; MONTH({!$Record.Birthdate}) * 100 + DAY({!$Record.Birthdate}), 1, 0)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>fxBirthdateFromAge</name>
+        <dataType>Date</dataType>
+        <expression>DATE(YEAR({!$Flow.CurrentDate}) - {!$Record.Age__c}, 1, 1)</expression>
+    </formulas>
+    <interviewLabel>Child: Sync Age And Birthdate {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Child: Sync Age And Birthdate</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>What_Changed</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

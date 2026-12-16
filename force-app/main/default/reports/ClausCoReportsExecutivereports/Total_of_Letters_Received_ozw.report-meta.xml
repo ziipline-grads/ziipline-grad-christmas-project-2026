@@ -30,7 +30,7 @@
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
-        <dateColumn>Letter__c.Child_DOB__c</dateColumn>
+        <dateColumn>Letter__c.Date_Received__c</dateColumn>
         <interval>INTERVAL_CUSTOM</interval>
     </timeFrameFilter>
 </Report>

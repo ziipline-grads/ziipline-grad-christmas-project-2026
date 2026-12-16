@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Contact.Age__c</members>
+        <members>Letter__c.Child_Age__c</members>
+        <members>Letter__c.Is_Valid__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Letter_lightning_page</members>
+        <name>FlexiPage</name>
+    </types>
+    <types>
+        <members>Child_Daily_Age_Update</members>
+        <members>Child_Processing</members>
+        <members>Child_Sync_Age_And_Birthdate</members>
+        <members>Find_Child</members>
+        <members>Gift_Auto_Approve</members>
+        <members>Letter_Choose_Gifts</members>
+        <members>Letter_Processing</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>Toymaking_Work</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Elf</members>
+        <members>Standard Platform User Admin</members>
+        <name>Profile</name>
+    </types>
+    <types>
+        <members>ClausCoReportsExecutivereports/Total_of_Letters_Received_ozw</members>
+        <members>ClausCoReportsExecutivereports/Total_of_Sensitive_Letters_Received_CRQ</members>
+        <members>ClausCoReportsExecutivereports/Total_of_Unopened_Letters_yXM</members>
+        <name>Report</name>
+    </types>
+    <types>
+        <members>Contact.Cut_off_age</members>
+        <name>ValidationRule</name>
+    </types>
+    <version>68.0</version>
+</Package>
