@@ -38,6 +38,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>In Delivery</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>In Production</fullName>
             <default>false</default>
         </values>

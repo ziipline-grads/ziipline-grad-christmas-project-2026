@@ -3,10 +3,10 @@
     <fullName>All</fullName>
     <columns>NAME</columns>
     <columns>Catalogue_Item__c</columns>
-    <columns>Is_Coal__c</columns>
+    <columns>Letter__c</columns>
     <columns>Sensitive__c</columns>
     <columns>Status__c</columns>
-    <columns>Letter__c</columns>
+    <columns>CREATED_DATE</columns>
     <filterScope>Everything</filterScope>
     <label>All</label>
 </ListView>
