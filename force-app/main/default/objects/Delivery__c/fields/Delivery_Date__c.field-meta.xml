@@ -4,7 +4,7 @@
     <description>Set automatically by a flow when Status changes to Passed, Failed or Lost.</description>
     <label>Delivery Date</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>DateTime</type>
 </CustomField>

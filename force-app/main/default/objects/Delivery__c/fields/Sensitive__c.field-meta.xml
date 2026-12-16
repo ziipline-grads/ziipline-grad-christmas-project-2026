@@ -4,7 +4,7 @@
     <defaultValue>false</defaultValue>
     <description>Ticked automatically by a flow when any Present on this delivery comes from a sensitive letter. Sharing rules use it to hide the delivery from other elves. Don&apos;t edit by hand.</description>
     <label>Sensitive</label>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Checkbox</type>
 </CustomField>
