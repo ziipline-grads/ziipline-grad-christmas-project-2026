@@ -95,13 +95,6 @@
             <name>Input_Missing</name>
             <conditionLogic>or</conditionLogic>
             <conditions>
-                <leftValueReference>InAge</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>true</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
                 <leftValueReference>InFirstName</leftValueReference>
                 <operator>IsBlank</operator>
                 <rightValue>
@@ -172,13 +165,6 @@
                 <elementReference>InSecondName</elementReference>
             </value>
         </filters>
-        <filters>
-            <field>Age__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>InAge</elementReference>
-            </value>
-        </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
@@ -190,7 +176,7 @@
             <targetReference>Input_Check</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
     <variables>
         <name>InAge</name>
         <dataType>Number</dataType>
