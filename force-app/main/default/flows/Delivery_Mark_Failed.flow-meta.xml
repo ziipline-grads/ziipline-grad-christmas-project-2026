@@ -1,6 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>send_custom_notification</name>
+        <label>send custom notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <connector>
+            <targetReference>Done_Screen</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <elementReference>get_notifications.Id</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>varRecipientIds</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+                <stringValue>Delivery failed</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+                <stringValue>{!Get_Delivery.Name} failed ({!Failure_Reason}). {!varPresentCount} present(s) marked Delivery Failure.</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>recordId</elementReference>
+                <inputConfiguratorMode>Resource</inputConfiguratorMode>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
     <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Count_Presents</name>
         <label>Count Presents</label>
@@ -17,20 +66,28 @@
             <targetReference>Get_Failed_Delivery_Record_Type</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <name>set_recipients</name>
+        <label>set recipients</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varRecipientIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>get_the_clauses_group.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>send_custom_notification</targetReference>
+        </connector>
+    </assignments>
     <choices>
-        <name>chWeather</name>
-        <choiceText>Weather conditions</choiceText>
+        <name>chFailed</name>
+        <choiceText>Other failure</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>Weather Conditions</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>chSleigh</name>
-        <choiceText>Sleigh issue</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Sleigh Issue</stringValue>
+            <stringValue>Failed</stringValue>
         </value>
     </choices>
     <choices>
@@ -50,11 +107,19 @@
         </value>
     </choices>
     <choices>
-        <name>chFailed</name>
-        <choiceText>Other failure</choiceText>
+        <name>chSleigh</name>
+        <choiceText>Sleigh issue</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>Failed</stringValue>
+            <stringValue>Sleigh Issue</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>chWeather</name>
+        <choiceText>Weather conditions</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Weather Conditions</stringValue>
         </value>
     </choices>
     <decisions>
@@ -90,6 +155,21 @@
         </rules>
     </decisions>
     <description>Screen action on Delivery. Fails a Scheduled or In Progress delivery: the elf picks the failure reason, the delivery moves to the Failed Delivery record type with that reason as its status, and every present on it that hasn&apos;t already failed moves to the Failed Present record type with status Delivery Failure. Runs in system context so presents owned by other elves are updated too; all changes roll back together on error.</description>
+    <ends>
+        <name>END_ELEMENT_4</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_5</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <ends>
+        <name>END_ELEMENT_6</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
     <environments>Default</environments>
     <interviewLabel>Delivery: Mark Failed {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Delivery: Mark Failed</label>
@@ -192,6 +272,27 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <name>get_notifications</name>
+        <label>get notifications</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>get_the_clauses_group</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Present_or_Delivery_Failed</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CustomNotificationType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Presents</name>
         <label>Get Presents</label>
         <locationX>0</locationX>
@@ -227,6 +328,27 @@
         <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <name>get_the_clauses_group</name>
+        <label>get the clauses group</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>set_recipients</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>The_Clauses</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordRollbacks>
         <name>Roll_Back</name>
         <label>Roll Back</label>
@@ -245,6 +367,7 @@
             <targetReference>Fail_Presents</targetReference>
         </connector>
         <faultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>Roll_Back</targetReference>
         </faultConnector>
         <filterLogic>and</filterLogic>
@@ -275,7 +398,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Done_Screen</targetReference>
+            <targetReference>get_notifications</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Roll_Back</targetReference>
@@ -325,10 +448,21 @@
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_4</targetReference>
+        </connector>
         <fields>
             <name>Done_Screen_Text</name>
             <fieldText>&lt;p&gt;{!Get_Delivery.Name} is marked as failed ({!Failure_Reason}). {!varPresentCount} present(s) on it are now Delivery Failure.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -341,10 +475,21 @@
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_5</targetReference>
+        </connector>
         <fields>
             <name>Error_Screen_Text</name>
             <fieldText>&lt;p&gt;The delivery couldn&apos;t be failed, so nothing was changed.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -357,10 +502,21 @@
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>END_ELEMENT_6</targetReference>
+        </connector>
         <fields>
             <name>Not_Allowed_Screen_Text</name>
             <fieldText>&lt;p&gt;Only Scheduled or In Progress deliveries can be marked failed. This one is {!Get_Delivery.Status__c}.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -380,18 +536,35 @@
             <name>Reason_Intro</name>
             <fieldText>&lt;p&gt;Failing &lt;strong&gt;{!Get_Delivery.Name}&lt;/strong&gt; also marks its {!varPresentCount} present(s) as Delivery Failure. This can&apos;t be undone.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <fields>
+            <name>Failure_Reason</name>
             <choiceReferences>chWeather</choiceReferences>
             <choiceReferences>chSleigh</choiceReferences>
             <choiceReferences>chIncorrect</choiceReferences>
             <choiceReferences>chRescheduled</choiceReferences>
             <choiceReferences>chFailed</choiceReferences>
-            <name>Failure_Reason</name>
             <dataType>String</dataType>
             <fieldText>Why did the delivery fail?</fieldText>
             <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Mark failed</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -422,5 +595,12 @@
         <value>
             <numberValue>0.0</numberValue>
         </value>
+    </variables>
+    <variables>
+        <name>varRecipientIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
     </variables>
 </Flow>

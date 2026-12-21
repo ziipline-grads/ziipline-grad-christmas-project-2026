@@ -10,6 +10,10 @@
         <connector>
             <targetReference>Assign_Correct_Addresses</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Confirm_Household_Screen</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>Input:postcode</name>
@@ -262,6 +266,64 @@
         </connector>
     </assignments>
     <assignments>
+        <name>Set_Search_Values</name>
+        <label>Set Search Values</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>SearchFirstName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Child_First_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchSecondName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Child_Second_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchAge</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Child_Age__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchStreet</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Address_Street__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchCity</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Address_City__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchPostcode</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Address_Postcode__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>SearchCountry</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Letter.Address_Country__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Letter_State</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <name>Set_Sensitive_Open_Values</name>
         <label>Set Sensitive Open Values</label>
         <locationX>0</locationX>
@@ -504,7 +566,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Correct_Address</targetReference>
+            <targetReference>Has_Address</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Household Not Found</defaultConnectorLabel>
         <rules>
@@ -546,6 +608,39 @@
                 <targetReference>Sensitive_Letter_Check</targetReference>
             </connector>
             <label>First Open</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Has_Address</name>
+        <label>Has Address?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Correct_Address</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Has Address</defaultConnectorLabel>
+        <rules>
+            <name>No_Address</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>SearchStreet</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SearchPostcode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <isGoTo>true</isGoTo>
+                <targetReference>Confirm_Household_Screen</targetReference>
+            </connector>
+            <label>No Address</label>
         </rules>
     </decisions>
     <decisions>
@@ -815,6 +910,16 @@
         <expression>TEXT(YEAR({!get_child.Birthdate}))</expression>
     </formulas>
     <formulas>
+        <description>Name for a new household: the child&apos;s last name, &quot; - &quot;, then the address parts separated by spaces (blank parts skipped). Uses the AI-corrected or elf-edited address.</description>
+        <name>fxNewHouseholdName</name>
+        <dataType>String</dataType>
+        <expression>LEFT(TRIM({!SearchSecondName}) &amp; &quot; - &quot; &amp; TRIM(
+IF(ISBLANK(TRIM({!SearchStreet})), &quot;&quot;, TRIM({!SearchStreet}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchCity})), &quot;&quot;, TRIM({!SearchCity}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchPostcode})), &quot;&quot;, TRIM({!SearchPostcode}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchCountry})), &quot;&quot;, TRIM({!SearchCountry}))), 255)</expression>
+    </formulas>
+    <formulas>
         <description>Birth year shown to the elf for the age they entered. The child is stored as born on 1 January of this year.</description>
         <name>fxSearchBirthYear</name>
         <dataType>String</dataType>
@@ -829,16 +934,6 @@
         <name>fYearStart</name>
         <dataType>Date</dataType>
         <expression>DATE(YEAR({!Get_Letter.Date_Received__c}), 1, 1)</expression>
-    </formulas>
-    <formulas>
-        <name>fxNewHouseholdName</name>
-        <description>Name for a new household: the child&apos;s last name, &quot; - &quot;, then the address parts separated by spaces (blank parts skipped). Uses the AI-corrected or elf-edited address.</description>
-        <dataType>String</dataType>
-        <expression>LEFT(TRIM({!SearchSecondName}) &amp; &quot; - &quot; &amp; TRIM(
-IF(ISBLANK(TRIM({!SearchStreet})), &quot;&quot;, TRIM({!SearchStreet}) &amp; &quot; &quot;) &amp;
-IF(ISBLANK(TRIM({!SearchCity})), &quot;&quot;, TRIM({!SearchCity}) &amp; &quot; &quot;) &amp;
-IF(ISBLANK(TRIM({!SearchPostcode})), &quot;&quot;, TRIM({!SearchPostcode}) &amp; &quot; &quot;) &amp;
-IF(ISBLANK(TRIM({!SearchCountry})), &quot;&quot;, TRIM({!SearchCountry}))), 255)</expression>
     </formulas>
     <formulas>
         <name>PresentPlaceholderName</name>
@@ -1108,7 +1203,7 @@ IF(ISBLANK(TRIM({!SearchCountry})), &quot;&quot;, TRIM({!SearchCountry}))), 255)
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Letter_State</targetReference>
+            <targetReference>Set_Search_Values</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -2023,7 +2118,7 @@ IF(ISBLANK(TRIM({!SearchCountry})), &quot;&quot;, TRIM({!SearchCountry}))), 255)
             <targetReference>Get_Letter</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <subflows>
         <name>Choose_Gifts</name>
         <label>Choose Gifts</label>

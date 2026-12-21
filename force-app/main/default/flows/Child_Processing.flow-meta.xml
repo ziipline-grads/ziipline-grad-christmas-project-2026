@@ -10,6 +10,10 @@
         <connector>
             <targetReference>Assignment_3</targetReference>
         </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Confirm_Household_Screen</targetReference>
+        </faultConnector>
         <flowTransactionModel>CurrentTransaction</flowTransactionModel>
         <inputParameters>
             <name>Input:postcode</name>
@@ -62,22 +66,6 @@
         </connector>
     </assignments>
     <assignments>
-        <name>Assign_Household3</name>
-        <label>Assign Household</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>Get_Child.AccountId</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Find_Household2.outHouseholdId</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Update_record</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>assign_naughty_or_nice</name>
         <label>assign naughty or nice</label>
         <locationX>0</locationX>
@@ -101,34 +89,19 @@
         </connector>
     </assignments>
     <assignments>
-        <name>Assignment_2</name>
-        <label>Assignment 2</label>
+        <name>Assign_Picked_Household</name>
+        <label>Assign Picked Household</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>EnterFirstName</assignToReference>
+            <assignToReference>Get_Child.AccountId</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Child_First_Name</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>EnterSecondName</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Child_Second_Name</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>EnterAge</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Child_Age_Entered</elementReference>
+                <elementReference>Household_Lookup.recordId</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Decision_2</targetReference>
+            <targetReference>Update_record</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -239,37 +212,24 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Decision_2</targetReference>
+            <targetReference>Has_Address</targetReference>
         </connector>
     </assignments>
     <assignments>
-        <name>update_child_info</name>
-        <label>update child info</label>
+        <name>Set_Household_Error</name>
+        <label>Set Household Error</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>Get_Child.FirstName</assignToReference>
+            <assignToReference>varHouseholdError</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>EnterFirstName</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>Get_Child.LastName</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>EnterSecondName</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>Get_Child.Age__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>EnterAge</elementReference>
+                <booleanValue>true</booleanValue>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Copy_1_of_Update_record</targetReference>
+            <isGoTo>true</isGoTo>
+            <targetReference>Confirm_Household_Screen</targetReference>
         </connector>
     </assignments>
     <choices>
@@ -319,73 +279,6 @@
         </value>
     </customProperties>
     <decisions>
-        <name>Decision_2</name>
-        <label>Decision 2</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <targetReference>Complete_Child_Data</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Missing Data</defaultConnectorLabel>
-        <rules>
-            <name>Data_Filled</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>SearchStreet</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>SearchCity</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>SearchCountry</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>SearchPostcode</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>EnterFirstName</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>EnterSecondName</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>EnterAge</leftValueReference>
-                <operator>IsNull</operator>
-                <rightValue>
-                    <booleanValue>false</booleanValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>update_child_info</targetReference>
-            </connector>
-            <label>Data Filled</label>
-        </rules>
-    </decisions>
-    <decisions>
         <name>Decision_3</name>
         <label>Decision 3</label>
         <locationX>0</locationX>
@@ -411,80 +304,36 @@
         </rules>
     </decisions>
     <decisions>
-        <name>Decision_4</name>
-        <label>Decision 4</label>
+        <name>Has_Address</name>
+        <label>Has Address?</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>House_Not_Found_Preview</targetReference>
+            <targetReference>Correct_Address</targetReference>
         </defaultConnector>
-        <defaultConnectorLabel>No House Found</defaultConnectorLabel>
+        <defaultConnectorLabel>Has Address</defaultConnectorLabel>
         <rules>
-            <name>House_Found</name>
+            <name>No_Address</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>Find_Household2.outResult</leftValueReference>
-                <operator>EqualTo</operator>
+                <leftValueReference>SearchStreet</leftValueReference>
+                <operator>IsBlank</operator>
                 <rightValue>
-                    <stringValue>Match</stringValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>SearchPostcode</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Get_House</targetReference>
+                <isGoTo>true</isGoTo>
+                <targetReference>Confirm_Household_Screen</targetReference>
             </connector>
-            <label>House Found</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Decision_5</name>
-        <label>Decision 5</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Find_Household2</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Search again</defaultConnectorLabel>
-        <rules>
-            <name>Assign</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Choice</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <elementReference>Accept</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Assign_Household3</targetReference>
-            </connector>
-            <label>Assign</label>
-        </rules>
-    </decisions>
-    <decisions>
-        <name>Decision_6</name>
-        <label>Decision 6</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <defaultConnector>
-            <isGoTo>true</isGoTo>
-            <targetReference>Find_Household2</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>Search again</defaultConnectorLabel>
-        <rules>
-            <name>New_House</name>
-            <conditionLogic>and</conditionLogic>
-            <conditions>
-                <leftValueReference>Choice2</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <elementReference>Create</elementReference>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>Create_Household</targetReference>
-            </connector>
-            <label>New House</label>
+            <label>No Address</label>
         </rules>
     </decisions>
     <decisions>
@@ -512,6 +361,46 @@
             <label>House Already Assigned</label>
         </rules>
     </decisions>
+    <decisions>
+        <name>Household_Choice</name>
+        <label>Household Choice</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Household_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Nothing Chosen</defaultConnectorLabel>
+        <rules>
+            <name>Create_New_Household_Outcome</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Create_New_Household</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Household</targetReference>
+            </connector>
+            <label>Create New Household</label>
+        </rules>
+        <rules>
+            <name>Existing_Household_Picked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Household_Lookup.recordId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Picked_Household</targetReference>
+            </connector>
+            <label>Existing Household Picked</label>
+        </rules>
+    </decisions>
     <ends>
         <name>END_ELEMENT_18</name>
         <locationX>0</locationX>
@@ -519,9 +408,14 @@
     </ends>
     <environments>Default</environments>
     <formulas>
-        <name>PlaceholderName</name>
+        <description>Name for a new household: the child&apos;s last name, &quot; - &quot;, then the address parts separated by spaces (blank parts skipped).</description>
+        <name>fxNewHouseholdName</name>
         <dataType>String</dataType>
-        <expression>&quot;PLACEHOLDER - [&quot; &amp; {!SearchPostcode} &amp; &quot;]&quot;</expression>
+        <expression>LEFT(TRIM({!Get_Child.LastName}) &amp; &quot; - &quot; &amp; TRIM(
+IF(ISBLANK(TRIM({!SearchStreet})), &quot;&quot;, TRIM({!SearchStreet}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchCity})), &quot;&quot;, TRIM({!SearchCity}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchPostcode})), &quot;&quot;, TRIM({!SearchPostcode}) &amp; &quot; &quot;) &amp;
+IF(ISBLANK(TRIM({!SearchCountry})), &quot;&quot;, TRIM({!SearchCountry}))), 255)</expression>
     </formulas>
     <formulas>
         <name>today</name>
@@ -584,7 +478,7 @@
         <inputAssignments>
             <field>Name</field>
             <value>
-                <elementReference>PlaceholderName</elementReference>
+                <elementReference>fxNewHouseholdName</elementReference>
             </value>
         </inputAssignments>
         <object>Account</object>
@@ -611,37 +505,6 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
-    <recordLookups>
-        <name>Get_House</name>
-        <label>Get House</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>House_Found_Preview</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Id</field>
-            <operator>EqualTo</operator>
-            <value>
-                <elementReference>Find_Household2.outHouseholdId</elementReference>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>Account</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordUpdates>
-        <name>Copy_1_of_Update_record</name>
-        <label>Copy 1 of Update record</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <connector>
-            <targetReference>Correct_Address</targetReference>
-        </connector>
-        <inputReference>Get_Child</inputReference>
-    </recordUpdates>
     <recordUpdates>
         <name>Update_Children</name>
         <label>Update Children</label>
@@ -672,20 +535,21 @@
         </connector>
         <inputReference>Get_Child</inputReference>
     </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
-        <name>Complete_Child_Data</name>
-        <label>Complete Child Data</label>
+        <name>Confirm_Household_Screen</name>
+        <label>Confirm Household</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <allowBack>true</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>Assignment_2</targetReference>
+            <targetReference>Household_Choice</targetReference>
         </connector>
         <fields>
-            <name>Co</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 28px; color: rgb(0, 0, 0);&quot;&gt;Entered data is not valid&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 24px; color: rgb(0, 0, 0);&quot;&gt;Please add valid data&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <name>Confirm_Household_Header</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 18px;&quot;&gt;Confirm the household&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Child: {!Get_Child.FirstName} {!Get_Child.LastName}&lt;/p&gt;&lt;p&gt;Address on the child: {!Get_Child.Address_Street__c}, {!Get_Child.Address_City__c}, {!Get_Child.Address_Postcode__c}, {!Get_Child.Address_Country__c}&lt;/p&gt;&lt;p&gt;AI suggested: {!SearchStreet}, {!SearchCity}, {!SearchPostcode}, {!SearchCountry}&lt;/p&gt;&lt;p&gt;If a household matched the suggestion it is already selected. Keep it, search for another, or create a new one.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>
@@ -697,15 +561,94 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Child_First_Name</name>
-            <dataType>String</dataType>
+            <name>Household_Error_Text</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(194, 57, 52);&quot;&gt;Pick a household or tick &amp;quot;Create a new household instead&amp;quot;.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>varHouseholdError</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Household_Lookup</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>Contact</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>AccountId</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Household</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>Find_Household2.outHouseholdId</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Create_New_Household</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Create_New_Household</name>
+            <dataType>Boolean</dataType>
             <defaultValue>
-                <elementReference>EnterFirstName</elementReference>
+                <booleanValue>false</booleanValue>
             </defaultValue>
-            <fieldText>Child First Name</fieldText>
+            <fieldText>Create a new household instead</fieldText>
             <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
             <styleProperties>
                 <verticalAlignment>
                     <stringValue>top</stringValue>
@@ -716,52 +659,13 @@
             </styleProperties>
         </fields>
         <fields>
-            <name>Child_Second_Name</name>
-            <dataType>String</dataType>
-            <defaultValue>
-                <elementReference>EnterSecondName</elementReference>
-            </defaultValue>
-            <fieldText>Child Second Name</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Child_Age_Entered</name>
-            <dataType>Number</dataType>
-            <defaultValue>
-                <elementReference>EnterAge</elementReference>
-            </defaultValue>
-            <fieldText>Child&apos;s age</fieldText>
-            <fieldType>InputField</fieldType>
-            <inputsOnNextNavToAssocScrn>ResetValues</inputsOnNextNavToAssocScrn>
-            <isRequired>false</isRequired>
-            <scale>0</scale>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Child_Address</name>
+            <name>New_Household_Address</name>
             <extensionName>flowruntime:address</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
                 <name>addressLabel</name>
                 <value>
-                    <stringValue>Address</stringValue>
+                    <stringValue>Address (AI suggested)</stringValue>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -799,12 +703,12 @@
                 <name>country</name>
             </outputParameters>
             <outputParameters>
-                <assignToReference>SearchStreet</assignToReference>
-                <name>street</name>
-            </outputParameters>
-            <outputParameters>
                 <assignToReference>SearchPostcode</assignToReference>
                 <name>postalCode</name>
+            </outputParameters>
+            <outputParameters>
+                <assignToReference>SearchStreet</assignToReference>
+                <name>street</name>
             </outputParameters>
             <styleProperties>
                 <verticalAlignment>
@@ -814,7 +718,18 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Create_New_Household</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
         </fields>
+        <nextOrFinishButtonLabel>Confirm</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -865,218 +780,6 @@
             </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Restart</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>House_Found_Preview</name>
-        <label>House Found Preview</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Decision_5</targetReference>
-        </connector>
-        <fields>
-            <name>House_Found_Preview_Title</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 18px; color: rgb(0, 0, 0);&quot;&gt;Household Found!&lt;/span&gt;&lt;/p&gt;&lt;p&gt;{!Get_House.Name}&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;{!Get_House.BillingStreet}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;{!Get_House.BillingCity}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;{!Get_House.BillingCountry}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);&quot;&gt;{!Get_House.BillingPostalCode}&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Address_Search2</name>
-            <extensionName>flowruntime:address</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>addressLabel</name>
-                <value>
-                    <stringValue>Address</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>street</name>
-                <value>
-                    <elementReference>SearchStreet</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>city</name>
-                <value>
-                    <elementReference>SearchCity</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>postalCode</name>
-                <value>
-                    <elementReference>SearchPostcode</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>country</name>
-                <value>
-                    <elementReference>SearchCountry</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <outputParameters>
-                <assignToReference>SearchCity</assignToReference>
-                <name>city</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchCountry</assignToReference>
-                <name>country</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchPostcode</assignToReference>
-                <name>postalCode</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchStreet</assignToReference>
-                <name>street</name>
-            </outputParameters>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Choice</name>
-            <choiceReferences>Search_Again</choiceReferences>
-            <choiceReferences>Accept</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Choice</fieldText>
-            <fieldType>RadioButtons</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>House_Not_Found_Preview</name>
-        <label>House Not Found Preview</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Decision_6</targetReference>
-        </connector>
-        <fields>
-            <name>Household_Not_Found_Preview_Title</name>
-            <fieldText>&lt;p&gt;&lt;span style=&quot;font-size: 18px; color: rgb(0, 0, 0);&quot;&gt;Household Not Found!&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px; color: rgb(0, 0, 0);&quot;&gt;Search again or make a new Household&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Seacrh_City3</name>
-            <extensionName>flowruntime:address</extensionName>
-            <fieldType>ComponentInstance</fieldType>
-            <inputParameters>
-                <name>addressLabel</name>
-                <value>
-                    <stringValue>Address</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>street</name>
-                <value>
-                    <elementReference>SearchStreet</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>city</name>
-                <value>
-                    <elementReference>SearchCity</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>postalCode</name>
-                <value>
-                    <elementReference>SearchPostcode</elementReference>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>country</name>
-                <value>
-                    <elementReference>SearchCountry</elementReference>
-                </value>
-            </inputParameters>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <outputParameters>
-                <assignToReference>SearchCity</assignToReference>
-                <name>city</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchCountry</assignToReference>
-                <name>country</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchPostcode</assignToReference>
-                <name>postalCode</name>
-            </outputParameters>
-            <outputParameters>
-                <assignToReference>SearchStreet</assignToReference>
-                <name>street</name>
-            </outputParameters>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Choice2</name>
-            <choiceReferences>Search_Again</choiceReferences>
-            <choiceReferences>Create</choiceReferences>
-            <dataType>String</dataType>
-            <fieldText>Choice</fieldText>
-            <fieldType>RadioButtons</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -1174,7 +877,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Decision_4</targetReference>
+            <targetReference>Confirm_Household_Screen</targetReference>
         </connector>
         <flowName>Find_Household</flowName>
         <inputAssignments>
@@ -1259,5 +962,15 @@
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varHouseholdError</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
     </variables>
 </Flow>

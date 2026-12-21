@@ -78,15 +78,15 @@
     <description>When a present moves to Ready (coal included) it joins its household&apos;s Scheduled delivery for this year, or a new Successful Delivery record is made for Christmas Eve at 18:00 UK time this year. A sensitive present makes the delivery sensitive.</description>
     <environments>Default</environments>
     <formulas>
-        <name>fxNextYearStart</name>
-        <dataType>DateTime</dataType>
-        <expression>DATETIMEVALUE(TEXT(YEAR({!$Flow.CurrentDate}) + 1) &amp; &quot;-01-01 00:00:00&quot;)</expression>
-    </formulas>
-    <formulas>
         <description>24 December this year at 18:00 GMT, which is 18:00 UK time in December.</description>
         <name>fxChristmasEve</name>
         <dataType>DateTime</dataType>
         <expression>DATETIMEVALUE(TEXT(YEAR({!$Flow.CurrentDate})) &amp; &quot;-12-24 18:00:00&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>fxNextYearStart</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(TEXT(YEAR({!$Flow.CurrentDate}) + 1) &amp; &quot;-01-01 00:00:00&quot;)</expression>
     </formulas>
     <formulas>
         <name>fxYearStart</name>
@@ -156,35 +156,6 @@
         <object>Delivery__c</object>
     </recordCreates>
     <recordLookups>
-        <name>Get_Successful_Record_Type</name>
-        <label>Get Successful Record Type</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-        <connector>
-            <targetReference>Create_Delivery</targetReference>
-        </connector>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>SobjectType</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Delivery__c</stringValue>
-            </value>
-        </filters>
-        <filters>
-            <field>DeveloperName</field>
-            <operator>EqualTo</operator>
-            <value>
-                <stringValue>Successful_Delivery</stringValue>
-            </value>
-        </filters>
-        <getFirstRecordOnly>true</getFirstRecordOnly>
-        <object>RecordType</object>
-        <queriedFields>Id</queriedFields>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordLookups>
-    <recordLookups>
         <name>Get_Household_Delivery</name>
         <label>Get Household Delivery</label>
         <locationX>0</locationX>
@@ -226,6 +197,35 @@
         <object>Delivery__c</object>
         <sortField>CreatedDate</sortField>
         <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Successful_Record_Type</name>
+        <label>Get Successful Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_Delivery</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Delivery__c</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Successful_Delivery</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordUpdates>

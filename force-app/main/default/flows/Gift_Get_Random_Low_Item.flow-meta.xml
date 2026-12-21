@@ -72,6 +72,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>END_ELEMENT_1</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>None Found</defaultConnectorLabel>
@@ -133,7 +134,7 @@
     <formulas>
         <name>fxTargetIndex</name>
         <dataType>Number</dataType>
-        <expression>MOD(VALUE(MID(TEXT({!$Flow.CurrentDateTime}), 18, 2)), {!varCount})</expression>
+        <expression>MOD(SECOND(TIMEVALUE({!$Flow.CurrentDateTime})) * 1000 + MILLISECOND(TIMEVALUE({!$Flow.CurrentDateTime})), {!varCount})</expression>
         <scale>0</scale>
     </formulas>
     <interviewLabel>Gift Get Random Low Item {!$Flow.CurrentDateTime}</interviewLabel>
@@ -149,6 +150,7 @@
             <targetReference>Is_Target_Index</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
+            <isGoTo>true</isGoTo>
             <targetReference>END_ELEMENT_1</targetReference>
         </noMoreValuesConnector>
     </loops>
