@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<Package xmlns="http://soap.sforce.com/2006/04/metadata">
-    <types>
-        <members>Delivery_Sync_Present_Status</members>
-        <members>Present_Add_To_Delivery</members>
-        <name>Flow</name>
-    </types>
-    <version>68.0</version>
-</Package>
