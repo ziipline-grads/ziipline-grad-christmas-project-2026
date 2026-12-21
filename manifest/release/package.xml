@@ -105,7 +105,6 @@
         <members>Present__c.Is_Coal__c</members>
         <members>Present__c.Letter__c</members>
         <members>Present__c.Present_Number__c</members>
-        <members>Present__c.Request__c</members>
         <members>Present__c.Required_Elf_Grade__c</members>
         <members>Present__c.Sensitive__c</members>
         <members>Present__c.Status__c</members>

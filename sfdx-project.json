@@ -12,6 +12,17 @@
   "replacements": [
     {
       "glob": "force-app/main/default/**/*-meta.xml",
+      "regexToReplace": "santa@clausandco\\.example",
+      "replaceWithEnv": "PROD_SANTA_USERNAME",
+      "replaceWhenEnv": [
+        {
+          "env": "SF_DEPLOY_TARGET",
+          "value": "prod"
+        }
+      ]
+    },
+    {
+      "glob": "force-app/main/default/**/*-meta.xml",
       "regexToReplace": "\\.sw\\.dev@ziipline\\.com",
       "replaceWithEnv": "PROD_ZIIPLINE_USER_SUFFIX",
       "replaceWhenEnv": [
@@ -25,6 +36,18 @@
       "glob": "force-app/main/default/**/*-meta.xml",
       "regexToReplace": "@clausandco\\.example",
       "replaceWithEnv": "PROD_PERSONA_USER_SUFFIX",
+      "replaceWhenEnv": [
+        {
+          "env": "SF_DEPLOY_TARGET",
+          "value": "prod"
+        }
+      ]
+    },
+    {
+      "filename": "force-app/main/default/objects/Contact/Contact.object-meta.xml",
+      "regexToReplace": "\\s*<lookupPhoneDialogsAdditionalFields>ACCOUNT\\.PHONE2</lookupPhoneDialogsAdditionalFields>",
+      "replaceWithEnv": "PROD_EMPTY_VALUE",
+      "allowUnsetEnvVariable": true,
       "replaceWhenEnv": [
         {
           "env": "SF_DEPLOY_TARGET",
