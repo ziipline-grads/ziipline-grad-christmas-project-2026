@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Complexity_Rank__c</fullName>
     <externalId>false</externalId>
-    <formula>IF(Basic_Gift_Substitute__c, 1, CASE(TEXT(Catalogue_Item__r.Complexity__c), &quot;High&quot;, 3, &quot;Regular&quot;, 2, &quot;Low&quot;, 1, 0))</formula>
+    <formula>IF(OR(Is_Coal__c, Basic_Gift_Substitute__c), 1, CASE(TEXT(Catalogue_Item__r.Complexity__c), &quot;High&quot;, 3, &quot;Regular&quot;, 2, &quot;Low&quot;, 1, 0))</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <label>Complexity Rank</label>
     <precision>18</precision>

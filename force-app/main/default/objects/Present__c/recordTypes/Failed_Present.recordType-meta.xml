@@ -30,35 +30,11 @@
     <picklistValues>
         <picklist>Status__c</picklist>
         <values>
-            <fullName>Approved</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Delivered</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Delivery Failure</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>Destroyed</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>In Production</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Pending Approval</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Ready</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>Rejected</fullName>
             <default>false</default>
         </values>
     </picklistValues>
