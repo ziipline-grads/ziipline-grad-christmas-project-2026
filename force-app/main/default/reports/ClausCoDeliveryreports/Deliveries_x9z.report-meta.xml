@@ -34,6 +34,16 @@
         <field>Delivery__c.Delivery_Date__c</field>
     </columns>
     <description>Report displays the total number of deliveries based on their status</description>
+    <filter>
+        <criteriaItems>
+            <column>Delivery__c.Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Incorrect Data,Sleigh Issue,Weather Conditions</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
@@ -46,7 +56,7 @@
         <value>1</value>
     </params>
     <reportType>CustomEntity$Delivery__c</reportType>
-    <scope>user</scope>
+    <scope>organization</scope>
     <showDetails>false</showDetails>
     <showGrandTotal>true</showGrandTotal>
     <showSubTotals>true</showSubTotals>

@@ -176,7 +176,7 @@
             <targetReference>Input_Check</targetReference>
         </connector>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <variables>
         <name>InAge</name>
         <dataType>Number</dataType>

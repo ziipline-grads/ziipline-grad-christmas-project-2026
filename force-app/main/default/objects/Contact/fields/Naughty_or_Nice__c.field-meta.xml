@@ -5,6 +5,7 @@
     <label>Naughty or Nice</label>
     <required>true</required>
     <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
     <type>Picklist</type>
     <valueSet>
         <restricted>true</restricted>

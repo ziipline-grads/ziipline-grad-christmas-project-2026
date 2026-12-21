@@ -211,16 +211,16 @@
                 <drillToDetailEnabled>false</drillToDetailEnabled>
                 <enableHover>false</enableHover>
                 <expandOthers>false</expandOthers>
-                <groupingColumn>Present__c.Destroyed_Reason__c</groupingColumn>
+                <groupingColumn>Delivery__c.Status__c</groupingColumn>
                 <groupingSortProperties>
                     <groupingSorts>
                         <groupingLevel>g1</groupingLevel>
                         <sortOrder>a</sortOrder>
                     </groupingSorts>
                 </groupingSortProperties>
-                <header>Presents in Delivery by Destroyed Reason</header>
+                <header>Failed Deliveries by Failure Reasons</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>ClausCoDeliveryreports/Presents_by_Destroyed_Reason_tpy</report>
+                <report>ClausCoDeliveryreports/Failed_Deliveries_by_Failure_Reasons_tFh</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -248,7 +248,7 @@
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
-                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <indicatorMiddleColor>#C53634</indicatorMiddleColor>
                 <report>ClausCoReportsExecutivereports/Total_of_Sensitive_Letters_Received_CRQ</report>
                 <showRange>false</showRange>
             </dashboardComponent>
@@ -271,8 +271,8 @@
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
                 <indicatorHighColor>#00716B</indicatorHighColor>
-                <indicatorLowColor>#C23934</indicatorLowColor>
-                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <indicatorLowColor>#00716B</indicatorLowColor>
+                <indicatorMiddleColor>#00716B</indicatorMiddleColor>
                 <report>ClausCoReportsExecutivereports/Total_of_Letters_Received_ozw</report>
                 <showRange>false</showRange>
             </dashboardComponent>
@@ -294,9 +294,9 @@
                 <header>Total of Coal Presents</header>
                 <indicatorBreakpoint1>33.0</indicatorBreakpoint1>
                 <indicatorBreakpoint2>67.0</indicatorBreakpoint2>
-                <indicatorHighColor>#00716B</indicatorHighColor>
+                <indicatorHighColor>#C53634</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
-                <indicatorMiddleColor>#CA8501</indicatorMiddleColor>
+                <indicatorMiddleColor>#C53634</indicatorMiddleColor>
                 <report>ClausCoWorkshopreports/Total_of_Coal_Presents_CI8</report>
                 <showRange>false</showRange>
             </dashboardComponent>

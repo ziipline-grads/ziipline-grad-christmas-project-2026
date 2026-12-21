@@ -6,5 +6,6 @@
     <inlineHelpText>Tick once the post-Halloween review is complete.</inlineHelpText>
     <label>Post-Halloween Review Done</label>
     <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
     <type>Checkbox</type>
 </CustomField>
