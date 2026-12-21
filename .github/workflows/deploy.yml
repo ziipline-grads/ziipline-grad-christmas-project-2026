@@ -20,4 +20,9 @@ jobs:
           sf org login sfdx-url --sfdx-url-file auth.txt --alias prod
           rm auth.txt
       - name: Deploy
+        env:
+          SF_DEPLOY_TARGET: prod
+          PROD_ZIIPLINE_USER_SUFFIX: .sw@ziipline.com
+          PROD_PERSONA_USER_SUFFIX: '@clausandco.com'
+          PROD_SANTA_USERNAME: santa.clause@clausandco.com
         run: sf project deploy start --source-dir force-app --target-org prod
