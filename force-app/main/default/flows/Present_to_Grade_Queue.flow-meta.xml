@@ -132,13 +132,6 @@
                 <stringValue>Approved</stringValue>
             </value>
         </filters>
-        <filters>
-            <field>Sensitive__c</field>
-            <operator>EqualTo</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
         <object>Present__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordBeforeSave</triggerType>
