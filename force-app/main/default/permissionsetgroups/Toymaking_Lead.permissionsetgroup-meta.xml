@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Toymaking Team permissions plus reports + dashboards.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Toymaking Lead</label>
+    <permissionSets>Claus_Co_Basics</permissionSets>
+    <permissionSets>Run_Reports</permissionSets>
+    <permissionSets>Toymaking_Work</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

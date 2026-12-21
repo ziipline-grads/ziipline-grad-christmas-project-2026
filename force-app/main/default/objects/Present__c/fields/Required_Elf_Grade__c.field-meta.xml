@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Elf_Grade__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(Complexity__c, &quot;Low&quot;, &quot;Junior&quot;, &quot;Regular&quot;, &quot;Regular&quot;, &quot;High&quot;, &quot;Senior&quot;, &quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Required Elf Grade</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

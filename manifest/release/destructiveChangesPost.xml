@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Catalogue_Item__c.Present_Type__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Account.MyAccounts</members>
+        <members>Account.NewLastWeek</members>
+        <members>Account.NewThisWeek</members>
+        <members>Account.PlatinumandGoldSLACustomers</members>
+        <members>Contact.BirthdaysThisMonth</members>
+        <members>Contact.BulkMessageContacts</members>
+        <members>Contact.MyContacts</members>
+        <members>Contact.NewLastWeek</members>
+        <members>Contact.NewThisWeek</members>
+        <name>ListView</name>
+    </types>
+    <types>
+        <members>ClausCoReports/Cat_Items_by_Present_Type_Complexity_Drk</members>
+        <name>Report</name>
+    </types>
+    <version>68.0</version>
+</Package>

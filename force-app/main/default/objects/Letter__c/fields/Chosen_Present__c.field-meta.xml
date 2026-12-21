@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Chosen_Present__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Present Santa chose for a multi-gift letter; set from the approval page</description>
+    <label>Chosen Present</label>
+    <referenceTo>Present__c</referenceTo>
+    <relationshipLabel>Chosen Letters</relationshipLabel>
+    <relationshipName>Chosen_Letters</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

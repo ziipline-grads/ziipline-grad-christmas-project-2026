@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Child</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Children</value>
+    </caseValues>
+    <startsWith>Consonant</startsWith>
+    <validationRules>
+        <errorMessage><!-- Please enter a valid age (Max. age = 12) --></errorMessage>
+        <name>Cut_off_age</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Post-Halloween review dates can only be AFTER Halloween --></errorMessage>
+        <name>Post_Halloween_Review_Date_Validation</name>
+    </validationRules>
+</CustomObjectTranslation>

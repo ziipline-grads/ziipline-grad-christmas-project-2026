@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Dispatch elves. Basics + Dispatch Work.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Dispatch Elf</label>
+    <permissionSets>Claus_Co_Basics</permissionSets>
+    <permissionSets>Dispatch_Work</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

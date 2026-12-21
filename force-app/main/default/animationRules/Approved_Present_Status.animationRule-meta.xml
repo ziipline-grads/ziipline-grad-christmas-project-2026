@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AnimationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <animationFrequency>always</animationFrequency>
+    <developerName>Approved_Present_Status</developerName>
+    <isActive>true</isActive>
+    <masterLabel>Approved Present Status</masterLabel>
+    <recordTypeContext>Custom</recordTypeContext>
+    <recordTypeName>Approved_Present</recordTypeName>
+    <sobjectType>Present__c</sobjectType>
+    <targetField>Status__c</targetField>
+    <targetFieldChangeToValues>Delivered</targetFieldChangeToValues>
+</AnimationRule>

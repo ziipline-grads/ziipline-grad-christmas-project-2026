@@ -14,3 +14,42 @@ package.xml
 **/__tests__/**
 
 node_modules/
+
+# ---------------------------------------------------------------------------
+# Keep standard objects lightweight
+# Retrieving Account, Contact or User brings back every standard field, the
+# Developer Edition sample fields and the default list views. Only the parts
+# we've customised are tracked; everything else is ignored on retrieve and
+# deploy.
+# ---------------------------------------------------------------------------
+**/objects/Account/fields/*
+**/objects/Contact/fields/*
+**/objects/User/fields/*
+!**/objects/*/fields/*__c.field-meta.xml
+# Standard fields with field history tracking switched on
+!**/objects/Account/fields/AccountNumber.field-meta.xml
+!**/objects/Account/fields/BillingAddress.field-meta.xml
+!**/objects/Account/fields/OwnerId.field-meta.xml
+!**/objects/Contact/fields/AccountId.field-meta.xml
+!**/objects/Contact/fields/Description.field-meta.xml
+!**/objects/Contact/fields/Name.field-meta.xml
+!**/objects/Contact/fields/OwnerId.field-meta.xml
+!**/objects/Contact/fields/Title.field-meta.xml
+# Developer Edition sample fields we haven't changed
+**/objects/Account/fields/Active__c.field-meta.xml
+**/objects/Account/fields/CustomerPriority__c.field-meta.xml
+**/objects/Account/fields/NumberofLocations__c.field-meta.xml
+**/objects/Account/fields/SLA__c.field-meta.xml
+**/objects/Account/fields/SLAExpirationDate__c.field-meta.xml
+**/objects/Account/fields/SLASerialNumber__c.field-meta.xml
+**/objects/Account/fields/UpsellOpportunity__c.field-meta.xml
+**/objects/Contact/fields/Level__c.field-meta.xml
+# Default list views and links we haven't changed
+**/objects/User/listViews/ActiveUsers.listView-meta.xml
+**/objects/User/listViews/AdminUsers.listView-meta.xml
+**/objects/Account/webLinks/Billing.webLink-meta.xml
+# Field translations hold no translated text (placeholders only). The object
+# renames (Household, Child) and Account field renames are kept.
+**/objectTranslations/*/*.fieldTranslation-meta.xml
+!**/objectTranslations/Account-en_US/account_name.fieldTranslation-meta.xml
+!**/objectTranslations/Account-en_US/address_account.fieldTranslation-meta.xml

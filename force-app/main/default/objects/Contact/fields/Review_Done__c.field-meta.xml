@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_Done__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether the post-Halloween review of this child&apos;s Naughty or Nice status has been completed.</description>
+    <inlineHelpText>Tick once the post-Halloween review is complete.</inlineHelpText>
+    <label>Post-Halloween Review Done</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

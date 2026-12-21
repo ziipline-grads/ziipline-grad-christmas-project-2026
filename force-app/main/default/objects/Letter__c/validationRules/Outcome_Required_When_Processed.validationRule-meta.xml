@@ -7,5 +7,6 @@
   ISPICKVAL(Status__c, &quot;Processed&quot;),
   ISBLANK(TEXT(Outcome__c))
 )</errorConditionFormula>
+    <errorDisplayField>Outcome__c</errorDisplayField>
     <errorMessage>An outcome must be selected for the letter to be processed</errorMessage>
 </ValidationRule>

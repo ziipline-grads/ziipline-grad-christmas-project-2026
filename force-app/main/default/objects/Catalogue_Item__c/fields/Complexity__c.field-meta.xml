@@ -4,7 +4,7 @@
     <description>Define the level of build complexity in the requested present</description>
     <label>Complexity</label>
     <required>true</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
@@ -12,19 +12,19 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>D1</fullName>
+                <fullName>Low</fullName>
                 <default>false</default>
-                <label>D1</label>
+                <label>Low</label>
             </value>
             <value>
-                <fullName>D2</fullName>
+                <fullName>Regular</fullName>
                 <default>false</default>
-                <label>D2</label>
+                <label>Regular</label>
             </value>
             <value>
-                <fullName>D3</fullName>
+                <fullName>High</fullName>
                 <default>false</default>
-                <label>D3</label>
+                <label>High</label>
             </value>
         </valueSetDefinition>
     </valueSet>

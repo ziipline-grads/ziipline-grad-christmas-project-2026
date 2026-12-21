@@ -1,0 +1,24 @@
+{
+  "title" : "Address bucket",
+  "lightning:type" : "lightning__objectType",
+  "properties" : {
+    "street" : {
+      "title" : "street",
+      "lightning:type" : "lightning__textType"
+    },
+    "city" : {
+      "title" : "city",
+      "lightning:type" : "lightning__textType"
+    },
+    "postcode" : {
+      "title" : "postcode",
+      "lightning:type" : "lightning__textType"
+    },
+    "country" : {
+      "title" : "country",
+      "lightning:type" : "lightning__textType"
+    }
+  },
+  "required" : [ ],
+  "description" : ""
+}

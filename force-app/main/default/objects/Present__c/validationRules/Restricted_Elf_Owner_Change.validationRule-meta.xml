@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restricted_Elf_Owner_Change</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  ISCHANGED(OwnerId),
+  $Permission.Restricted_Present_Reassign,
+  OwnerId &lt;&gt; $User.Id,
+  OR(
+    LEFT(OwnerId, 3) &lt;&gt; &quot;00G&quot;,
+    CASESAFEID(OwnerId) &lt;&gt; CASE(Required_Elf_Grade__c,
+      &quot;Junior&quot;,  $CustomMetadata.Grade_Queue__mdt.Junior.Queue_Id__c,
+      &quot;Regular&quot;, $CustomMetadata.Grade_Queue__mdt.Regular.Queue_Id__c,
+      &quot;Senior&quot;,  $CustomMetadata.Grade_Queue__mdt.Senior.Queue_Id__c,
+      &quot;&quot;
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>You can only assign this present to yourself or return it to its grade&apos;s queue.</errorMessage>
+</ValidationRule>

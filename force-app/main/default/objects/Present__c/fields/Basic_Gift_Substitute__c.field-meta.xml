@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Basic_Gift_Substitute__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Checkbox defining whether the present is a substitute for a previously rejected high complexity present</description>
+    <label>Basic Gift Substitute</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

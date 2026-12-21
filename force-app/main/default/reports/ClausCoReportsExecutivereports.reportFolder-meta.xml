@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportFolder xmlns="http://soap.sforce.com/2006/04/metadata">
+    <folderShares>
+        <accessLevel>Manage</accessLevel>
+        <sharedTo>melvin.kachere.sw.dev@ziipline.com</sharedTo>
+        <sharedToType>User</sharedToType>
+    </folderShares>
+    <folderShares>
+        <accessLevel>Manage</accessLevel>
+        <sharedTo>leo.tyte.sw.dev@ziipline.com</sharedTo>
+        <sharedToType>User</sharedToType>
+    </folderShares>
+    <folderShares>
+        <accessLevel>Manage</accessLevel>
+        <sharedTo>santa@clausandco.example</sharedTo>
+        <sharedToType>User</sharedToType>
+    </folderShares>
+    <name>Claus &amp; Co. - Executive reports</name>
+</ReportFolder>

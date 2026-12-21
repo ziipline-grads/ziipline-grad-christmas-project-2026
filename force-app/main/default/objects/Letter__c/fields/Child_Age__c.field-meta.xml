@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Child_Age__c</fullName>
+    <description>The child&apos;s age as written on or worked out from the letter. Letter Processing uses it to search for and create the child; the child&apos;s Birthdate is then stored as 1 January of the birth year.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The child&apos;s age in whole years.</inlineHelpText>
+    <label>Child Age</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

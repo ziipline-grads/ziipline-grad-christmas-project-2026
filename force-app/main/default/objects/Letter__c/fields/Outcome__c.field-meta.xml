@@ -17,9 +17,24 @@
                 <label>Accepted</label>
             </value>
             <value>
-                <fullName>Denied</fullName>
+                <fullName>Denied - Other</fullName>
                 <default>false</default>
-                <label>Denied</label>
+                <label>Denied - Other</label>
+            </value>
+            <value>
+                <fullName>Coal</fullName>
+                <default>false</default>
+                <label>Coal</label>
+            </value>
+            <value>
+                <fullName>Denied - Too old</fullName>
+                <default>false</default>
+                <label>Denied - Too old</label>
+            </value>
+            <value>
+                <fullName>Denied - Duplicate letter</fullName>
+                <default>false</default>
+                <label>Denied - Duplicate letter</label>
             </value>
         </valueSetDefinition>
         <valueSettings>
@@ -28,7 +43,19 @@
         </valueSettings>
         <valueSettings>
             <controllingFieldValue>Processed</controllingFieldValue>
-            <valueName>Denied</valueName>
+            <valueName>Denied - Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Processed</controllingFieldValue>
+            <valueName>Coal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Processed</controllingFieldValue>
+            <valueName>Denied - Too old</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Processed</controllingFieldValue>
+            <valueName>Denied - Duplicate letter</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>
