@@ -622,10 +622,10 @@
         <expression>IF(ISBLANK({!Match_Wish.outPartialNames}), &quot;None found&quot;, {!Match_Wish.outPartialNames})</expression>
     </formulas>
     <formulas>
-        <description>Present Name: the wish text, cut to the 80-character Name limit.</description>
+        <description>Present Name: the catalogue item name, or the wish text if no item was matched, cut to the 80-character Name limit.</description>
         <name>fxPresentName</name>
         <dataType>String</dataType>
-        <expression>LEFT({!Loop_Wishes}, 80)</expression>
+        <expression>LEFT(IF(ISBLANK({!varItemName}), {!Loop_Wishes}, {!varItemName}), 80)</expression>
     </formulas>
     <formulas>
         <description>Confirmation text saying who the Letter was sent to.</description>
